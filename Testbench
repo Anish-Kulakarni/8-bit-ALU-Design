@@ -1,0 +1,74 @@
+module alu_8_bit_tb;
+  reg [7:0]A,B;
+  reg [2:0]Ope;
+  wire [7:0]Out;
+  wire Carry,Overflow;
+  
+  alu_8_bit ins(.a(A),.b(B),.ope(Ope),.out(Out),.carry(Carry),.overflow(Overflow));
+  
+  initial
+    begin
+      $monitor($time," A=%b  | B=%b | Ope=%b | Out=%b | Carry=%b | Overflow=%b",A,B,Ope,Out,Carry,Overflow);
+      
+ // Test Case 1: ADD (No Carry, No Overflow)
+    A = 8'b00001010;  // 10
+    B = 8'b00000101;  // 5
+    Ope = 3'b000;  // ADD
+    #10;
+
+    // Test Case 2: ADD (With Carry)
+    A = 8'b11110000;  // 240
+    B = 8'b11110000;  // 240
+    Ope = 3'b000;  // ADD
+    #10;
+
+    // Test Case 3: SUB (No Overflow)
+    A = 8'b00110011;  // 51
+    B = 8'b00010010;  // 18
+    Ope = 3'b001;  // SUB
+    #10;
+
+    // Test Case 4: SUB (With Overflow)
+    A = 8'b10000000;  // -128 in signed representation
+    B = 8'b00000001;  // 1
+    Ope = 3'b001;  // SUB
+    #10;
+
+    // Test Case 5: AND Operation
+    A = 8'b10101010;
+    B = 8'b11001100;
+    Ope = 3'b010;  // AND
+    #10;
+
+    // Test Case 6: OR Operation
+    A = 8'b10101010;
+    B = 8'b11001100;
+    Ope = 3'b011;  // OR
+    #10;
+
+    // Test Case 7: XOR Operation
+    A = 8'b10101010;
+    B = 8'b11001100;
+    Ope = 3'b100;  // XOR
+    #10;
+
+    // Test Case 8: NOR Operation
+    A = 8'b10101010;
+    B = 8'b11001100;
+    Ope = 3'b101;  // NOR
+    #10;
+
+    // Test Case 9: Left Shift
+    A = 8'b00001111;
+    B = 8'b00000000;  // Not used
+    Ope = 3'b110;  // Shift Left
+    #10;
+
+    // Test Case 10: Right Shift
+    A = 8'b11110000;
+    B = 8'b00000000;  // Not used
+    Ope = 3'b111;  // Shift Right
+    #10;
+      $finish;
+    end
+endmodule
